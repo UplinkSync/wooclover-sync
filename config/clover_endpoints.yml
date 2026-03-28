@@ -1,0 +1,394 @@
+# Clover REST API endpoints template
+# Fill these with exact paths, query parameters, and any notes (rate limits, pagination).
+
+# Production base API URL: https://api.clover.com
+# Production base Tokenization Service API URL: https://token.clover.com
+# Production base Ecommerce Service API URL: https://scl.clover.com
+
+
+cash:
+  list_cash_events:
+    method: GET
+    path: "/v3/merchants/{merchantId}/cash_events"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      limit: "Maximum number of records to return"
+      offset: "Pagination offset"
+      filter: "Filter expression (date, employee, type)"
+    notes:
+      description: "Returns a list of cash drawer events."
+      event_types: "CASH_IN, CASH_OUT, OPEN, CLOSE"
+
+  create_cash_event:
+    method: POST
+    path: "/v3/merchants/{merchantId}/cash_events"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      type: "Type of cash event (CASH_IN or CASH_OUT)"
+      amount: "Amount in smallest currency unit (e.g. cents)"
+      note: "Optional note describing the reason"
+    notes:
+      description: "Creates a cash in/out event for the drawer."
+
+
+customers:
+  get_all_customers:
+    method: GET
+    path: "/v3/merchants/{merchantId}/customers"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      limit: "Maximum number of customers returned"
+      offset: "Pagination offset"
+      filter: "Filter by name, email, phone"
+    notes:
+      description: "Returns customers associated with a merchant."
+
+  create_customer:
+    method: POST
+    path: "/v3/merchants/{merchantId}/customers"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      firstName: "Customer first name"
+      lastName: "Customer last name"
+      email: "Customer email address"
+      phone: "Customer phone number"
+    notes:
+      description: "Creates a new customer record."
+
+  get_customer:
+    method: GET
+    path: "/v3/merchants/{merchantId}/customers/{customerId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      customerId: "UUID of the customer"
+    notes:
+      description: "Retrieves a single customer."
+
+  update_customer:
+    method: POST
+    path: "/v3/merchants/{merchantId}/customers/{customerId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      customerId: "UUID of the customer"
+    body_params:
+      firstName: "Updated first name"
+      lastName: "Updated last name"
+      email: "Updated email"
+      phone: "Updated phone"
+    notes:
+      description: "Updates an existing customer."
+
+  delete_customer:
+    method: DELETE
+    path: "/v3/merchants/{merchantId}/customers/{customerId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      customerId: "UUID of the customer"
+    notes:
+      description: "Deletes a customer."
+
+
+employees:
+  list_employees:
+    method: GET
+    path: "/v3/merchants/{merchantId}/employees"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      limit: "Maximum number of employees"
+      offset: "Pagination offset"
+    notes:
+      description: "Returns employees for a merchant."
+
+  get_employee:
+    method: GET
+    path: "/v3/merchants/{merchantId}/employees/{employeeId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      employeeId: "UUID of the employee"
+    notes:
+      description: "Retrieve a single employee."
+
+  create_employee:
+    method: POST
+    path: "/v3/merchants/{merchantId}/employees"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      name: "Employee full name"
+      email: "Employee email"
+      role: "Employee role (ADMIN, MANAGER, EMPLOYEE)"
+    notes:
+      description: "Creates a new employee."
+
+  update_employee:
+    method: POST
+    path: "/v3/merchants/{merchantId}/employees/{employeeId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      employeeId: "UUID of the employee"
+    body_params:
+      name: "Updated name"
+      email: "Updated email"
+      role: "Updated role"
+    notes:
+      description: "Updates an employee."
+
+  delete_employee:
+    method: DELETE
+    path: "/v3/merchants/{merchantId}/employees/{employeeId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      employeeId: "UUID of the employee"
+    notes:
+      description: "Deletes an employee."
+
+
+inventory:
+  get_all_items:
+    method: GET
+    path: "/v3/merchants/{merchantId}/items"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      filter: "Filter by name, category, SKU"
+      expand: "Expand related objects (options, tags)"
+      limit: "Maximum number of items"
+      offset: "Pagination offset"
+    notes:
+      description: "Returns all inventory items."
+
+  create_item:
+    method: POST
+    path: "/v3/merchants/{merchantId}/items"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      name: "Item display name"
+      price: "Price in smallest currency unit"
+      sku: "Stock keeping unit"
+      code: "UPC or barcode"
+      hidden: "Whether item is hidden"
+      available: "Whether item is available for sale"
+      itemGroup: "Item group ID"
+      options: "Modifier options"
+      taxRates: "Associated tax rates"
+    notes:
+      description: "Creates a new inventory item."
+
+  get_item:
+    method: GET
+    path: "/v3/merchants/{merchantId}/items/{itemId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      itemId: "UUID of the item"
+    query_params:
+      expand: "Expand related objects"
+    notes:
+      description: "Retrieve a single inventory item."
+
+  update_item:
+    method: POST
+    path: "/v3/merchants/{merchantId}/items/{itemId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      itemId: "UUID of the item"
+    body_params:
+      name: "Updated name"
+      price: "Updated price"
+      available: "Availability flag"
+    notes:
+      description: "Updates an inventory item."
+
+  delete_item:
+    method: DELETE
+    path: "/v3/merchants/{merchantId}/items/{itemId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      itemId: "UUID of the item"
+    notes:
+      description: "Deletes an inventory item."
+
+  get_stock:
+    method: GET
+    path: "/v3/merchants/{merchantId}/items/{itemId}/stock"
+    path_params:
+      merchantId: "UUID of the merchant"
+      itemId: "UUID of the item"
+    notes:
+      description: "Returns stock quantity for an item."
+
+  update_stock:
+    method: POST
+    path: "/v3/merchants/{merchantId}/items/{itemId}/stock"
+    path_params:
+      merchantId: "UUID of the merchant"
+      itemId: "UUID of the item"
+    body_params:
+      quantity: "New stock quantity"
+      adjustmentReason: "Reason for stock adjustment"
+    notes:
+      description: "Updates inventory stock."
+
+
+notifications:
+  list_notifications:
+    method: GET
+    path: "/v3/merchants/{merchantId}/notifications"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      limit: "Max notifications"
+      offset: "Pagination offset"
+    notes:
+      description: "Returns system notifications."
+
+  acknowledge_notification:
+    method: POST
+    path: "/v3/merchants/{merchantId}/notifications/{notificationId}/ack"
+    path_params:
+      merchantId: "UUID of the merchant"
+      notificationId: "UUID of the notification"
+    notes:
+      description: "Marks notification as acknowledged."
+
+
+orders:
+  list_orders:
+    method: GET
+    path: "/v3/merchants/{merchantId}/orders"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      filter: "Filter by state or date"
+      limit: "Max orders"
+      offset: "Pagination offset"
+    notes:
+      description: "Returns merchant orders."
+
+  create_order:
+    method: POST
+    path: "/v3/merchants/{merchantId}/orders"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      items: "List of line items"
+      orderType: "DINE_IN, TAKEOUT, DELIVERY"
+      customer: "Customer reference"
+    notes:
+      description: "Creates an order."
+
+  get_order:
+    method: GET
+    path: "/v3/merchants/{merchantId}/orders/{orderId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      orderId: "UUID of the order"
+    notes:
+      description: "Retrieve an order."
+
+  update_order:
+    method: POST
+    path: "/v3/merchants/{merchantId}/orders/{orderId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      orderId: "UUID of the order"
+    notes:
+      description: "Updates an order."
+
+  delete_order:
+    method: DELETE
+    path: "/v3/merchants/{merchantId}/orders/{orderId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      orderId: "UUID of the order"
+    notes:
+      description: "Deletes an order."
+
+
+payments:
+  list_payments:
+    method: GET
+    path: "/v3/merchants/{merchantId}/payments"
+    path_params:
+      merchantId: "UUID of the merchant"
+    query_params:
+      filter: "Filter by date or tender"
+      limit: "Max payments"
+      offset: "Pagination offset"
+    notes:
+      description: "Returns payments."
+
+  create_payment:
+    method: POST
+    path: "/v3/merchants/{merchantId}/payments"
+    path_params:
+      merchantId: "UUID of the merchant"
+    body_params:
+      amount: "Payment amount in cents"
+      tender: "Tender ID"
+      orderId: "Associated order ID"
+    notes:
+      description: "Creates a payment."
+
+  get_payment:
+    method: GET
+    path: "/v3/merchants/{merchantId}/payments/{paymentId}"
+    path_params:
+      merchantId: "UUID of the merchant"
+      paymentId: "UUID of the payment"
+    notes:
+      description: "Retrieve payment details."
+
+  refund_payment:
+    method: POST
+    path: "/v3/merchants/{merchantId}/payments/{paymentId}/refund"
+    path_params:
+      merchantId: "UUID of the merchant"
+      paymentId: "UUID of the payment"
+    body_params:
+      amount: "Refund amount in cents"
+    notes:
+      description: "Refunds a payment."
+
+
+apps:
+  list_apps:
+    method: GET
+    path: "/v3/apps"
+    notes:
+      description: "Returns available Clover apps."
+
+  get_app:
+    method: GET
+    path: "/v3/apps/{appId}"
+    path_params:
+      appId: "UUID of the app"
+    notes:
+      description: "Retrieve app details."
+
+
+print:
+  list_printers:
+    method: GET
+    path: "/v3/merchants/{merchantId}/printers"
+    path_params:
+      merchantId: "UUID of the merchant"
+    notes:
+      description: "Returns configured printers."
+
+  print_order:
+    method: POST
+    path: "/v3/merchants/{merchantId}/printers/{printerId}/print"
+    path_params:
+      merchantId: "UUID of the merchant"
+      printerId: "UUID of the printer"
+    body_params:
+      orderId: "Order to print"
+      printType: "RECEIPT or ORDER"
+    notes:
+      description: "Prints an order or receipt."

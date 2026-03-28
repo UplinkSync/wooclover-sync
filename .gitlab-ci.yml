@@ -1,0 +1,8 @@
+include:
+  - local: '/.gitlab/ci/wordpress-plugin.yml'
+
+variables:
+  VAULT_ROLE: "wp-plugin-wooclover-sync"
+  GITHUB_ORG: "irwindoug"
+  GITHUB_REPO: "wooclover-sync"
+  SQUASH_COMMIT_PREFIX: "release"

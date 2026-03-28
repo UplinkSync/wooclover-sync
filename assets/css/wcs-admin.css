@@ -1,0 +1,5 @@
+/* Basic admin styles for Woo-Clover Sync */
+.wcs-summary { display:flex; gap:1rem; margin-bottom:1rem; }
+.wcs-summary .card { padding:12px; background:#fff; border:1px solid #e5e5e5; border-radius:4px; }
+.wcs-summary .card h3 { margin:0 0 8px; font-size:16px; }
+.table.widefat td, .table.widefat th { vertical-align: middle; }
