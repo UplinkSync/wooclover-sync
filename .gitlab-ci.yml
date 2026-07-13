@@ -1,8 +1,7 @@
 include:
-  - local: '/.gitlab/ci/wordpress-plugin.yml'
+  - project: '***'
+    ref: main
+    file: '/templates/wordpress-plugin.gitlab-ci.yml'
 
 variables:
-  VAULT_ROLE: "wp-plugin-wooclover-sync"
-  GITHUB_ORG: "irwindoug"
-  GITHUB_REPO: "wooclover-sync"
-  SQUASH_COMMIT_PREFIX: "release"
+  PLUGIN_SLUG: "woo-clover-sync"
