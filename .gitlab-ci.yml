@@ -1,5 +1,5 @@
 include:
-  - project: 'ops/ci-templates'
+  - project: 'uplinksync/infra/ci-templates'
     ref: main
     file: '/templates/wordpress-plugin.gitlab-ci.yml'
 
